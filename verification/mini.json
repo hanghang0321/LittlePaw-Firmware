@@ -1,0 +1,59 @@
+{
+  "profile": "mini",
+  "project": "littlepaw_mini",
+  "offset": 0,
+  "mode": "DIO",
+  "flash_mhz": 40,
+  "nvs_and_phy_blank": true,
+  "file": "LittlePaw-Mini-M13-Voice-0x0.bin",
+  "bytes": 6645061,
+  "sha256": "7951a7a877fb6cea86e391fa2f0ac96655390425ea5e93e2161b80574bfd7202",
+  "last_byte": "0x656544",
+  "boot": {
+    "bytes": 21008,
+    "segments": 3,
+    "xor": "0xe6",
+    "sha256": "226b7b9493d6d3c4ea1ae9c9a6de56614650fd555b480bed159ba8ca482eaefc"
+  },
+  "app": {
+    "bytes": 1694176,
+    "segments": 7,
+    "xor": "0xed",
+    "sha256": "e4ec8154c74b4431c69a3bd52e2272f89c91a6f6822f8ed3b963b896204dae81"
+  },
+  "partitions": {
+    "nvs": [
+      1,
+      2,
+      36864,
+      24576
+    ],
+    "phy_init": [
+      1,
+      1,
+      61440,
+      4096
+    ],
+    "factory": [
+      0,
+      0,
+      65536,
+      6291456
+    ],
+    "model": [
+      1,
+      130,
+      6356992,
+      4194304
+    ]
+  },
+  "model": {
+    "bytes": 288069,
+    "sha256": "2485a4caf5754547459622a0ba126428c3dab1cef8bf57ba24e463586d2232ee",
+    "entries": {
+      "vadn1_data": 286700,
+      "vadn1_index": 1176,
+      "_MODEL_INFO_": 33
+    }
+  }
+}

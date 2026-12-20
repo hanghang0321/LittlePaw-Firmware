@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff5dd">
+<title>小爪 Mini M13 · 配网</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#503930;--muted:#886d5e;--line:#efdfca;--tangerine:#fb7955;--green:#267b68}
+body{margin:0;color:var(--ink);font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+background:radial-gradient(#eccb9859 1.2px,transparent 1.4px) 0 0/20px 20px,linear-gradient(#fff1d0,#fff9ec 74%);min-height:100vh}
+main{width:min(100%,444px);margin:auto;padding:24px 18px max(28px,env(safe-area-inset-bottom))}
+header, .row, button, .net, .choice, .field, .tabs{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{padding:0 5px;font-size:17px;font-weight:850;letter-spacing:-.5px}
+header small{font-size:12px;letter-spacing:.5px;color:var(--muted);font-weight:600}
+.brand{display:flex;align-items:center;gap:7px}
+.mark{width:25px;height:25px;transform:rotate(-14deg);fill:#f17c52}
+.hero{display:block;margin:2px auto -17px;position:relative;width:90%;height:142px;pointer-events:none}
+article{background:#fffefa;border:1px solid #f1debe;border-radius:30px;padding:30px 21px 23px;box-shadow:0 5px #f6dfbd,0 14px 32px #96632812}
+h1,p{margin:0;text-align:center}h1{font-size:24px;letter-spacing:.4px;line-height:1.4}
+p, .hint, footer{font-size:13px;color:var(--muted)}p{margin:5px 0 20px}
+button,input,select{font:inherit;color:inherit;min-width:0;background:none;border:0}
+button{cursor:pointer;justify-content:center;gap:6px;padding:0;font-weight:650}
+button:disabled{cursor:default;opacity:.58}
+button:active:not(:disabled){transform:translateY(2px)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffc080;outline-offset:2px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row{margin-bottom:7px}label,.row strong{display:block;font-size:14px;font-weight:650}
+.plain{color:var(--green);font-size:13px;min-height:32px}.plain .ico{width:16px}
+#nets{max-height:204px;overflow:auto;overscroll-behavior:contain}
+.net{width:100%;justify-content:flex-start;gap:12px;height:51px;padding:0 13px;border-radius:15px;font-weight:550}
+.net+.net{border-top:1px dashed var(--line)}
+.net[aria-pressed=true]{color:#205f52;background:#e5f6ed;border-color:transparent}
+.net span{overflow:hidden;text-overflow:ellipsis;white-space:pre;margin-right:auto}
+.net .wifi{color:#3e9f85}.net .lock{width:15px;color:#ac9283}
+.radio{width:18px;height:18px;border-radius:100%;border:1.5px solid #d9c9b7;flex:none}
+[aria-pressed=true] .radio{background:#379c80;border:4px solid #379c80;box-shadow:inset 0 0 0 2px white}
+.field,.tabs{margin-top:7px;background:#fffaf3;border:1.5px solid var(--line);border-radius:15px;min-height:48px}
+input{padding:12px;width:100%;font-size:16px}input::placeholder{color:#a28b7c;font-size:14px}
+.field:focus-within{border-color:#eb9c64}.field input:focus{outline:0}
+.field button{width:48px;min-height:46px;color:var(--muted);flex:none}
+label{margin-top:14px}.hint{margin:7px 1px 0;display:block;overflow-wrap:anywhere}
+#manual{margin:8px auto 0;min-height:36px;color:var(--muted)}
+.cta{width:100%;border-radius:18px;min-height:51px;background:#ff8965;color:#50291d;font-weight:750;font-size:16px;box-shadow:0 4px #e36b49;margin-top:18px}
+.cta:active:not(:disabled){box-shadow:0 2px #e36b49}
+.tabs{padding:4px;gap:5px}.tabs button{height:39px;border-radius:11px;flex:1;font-size:14px;color:var(--muted)}
+.tabs button[aria-pressed=true]{color:#25604f;background:#dff3e8}
+select{padding:0 3px 0 10px;border-right:1px solid var(--line);font-size:14px;min-height:32px;flex:none}
+#status{margin:12px 0 0;color:#ae4226;font-size:14px}#status:empty{display:none}
+footer{text-align:center;margin-top:22px;font-size:12px}
+#load{margin:20px 0}
+@media(max-height:720px){main{padding-top:14px}.hero{height:111px;margin:0 auto -13px}article{padding:22px 17px 18px}#nets{max-height:153px}p{margin-bottom:12px}}
+@media(max-width:355px){main{padding-inline:10px}article{padding-inline:15px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="padlock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</defs></svg>
+<main>
+<header><div class="brand"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+<ellipse cx="5" cy="12" rx="3" ry="4"/><ellipse cx="11" cy="6" rx="3" ry="4"/><ellipse cx="19" cy="6" rx="3" ry="4"/><ellipse cx="24" cy="13" rx="3" ry="4"/>
+<path d="M6 21q8-16 16 0c3 9-5 4-8 4s-11 5-8-4"/></svg>小爪 Mini</div><small id="step">配网 1 / 2</small></header>
+<svg class="hero" viewBox="0 0 320 154" aria-hidden="true">
+<g fill="#ffbb53"><path d="M47 68q1 13 12 15-11 2-12 15-2-13-13-15 11-2 13-15M264 31q1 10 10 11-9 2-10 12-2-10-10-12 8-1 10-11"/><circle cx="68" cy="48" r="3.5"/><circle cx="251" cy="111" r="4"/></g>
+<path fill="#fd9e91" d="M276 87q-17-15-6-19 6-1 8 5 6-8 11-2 5 6-13 16"/>
+<g stroke="#518e7c" fill="none" stroke-linecap="round" stroke-width="5.5"><path d="M139 14q21-15 42 0M147 24q13-9 26 0"/><circle cx="160" cy="32" r="1.2"/></g>
+<g stroke="#674737" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.2">
+<path fill="#fffaf1" d="M99 130Q73 113 92 78Q86 26 100 32Q118 35 135 52Q161 46 184 52Q220 20 225 37Q230 50 227 79Q245 116 220 130Q160 151 99 130Z"/>
+<path fill="#ffa790" stroke="none" d="M102 72Q96 41 104 45Q114 48 124 59ZM196 59Q219 37 217 49L216 72Z"/>
+<path fill="#f7bb70" stroke="none" d="M137 53Q161 48 182 53Q180 70 173 65L168 57Q165 82 156 70L152 57Q141 75 137 53Z"/>
+<g fill="#58372d" stroke="none"><ellipse cx="129" cy="90" rx="6" ry="7.5"/><ellipse cx="191" cy="90" rx="6" ry="7.5"/>
+<circle fill="white" cx="131" cy="87" r="2"/><circle fill="white" cx="193" cy="87" r="2"/></g>
+<path fill="#ed8367" d="M156 96h8l-4 4Z"/><path fill="none" d="M149 102q5 7 11-2 6 9 11 2M99 94l-16-4m17 13-18 2m139-11 16-4m-18 13 18 2"/>
+<g stroke="none" fill="#ffbba8"><ellipse cx="115" cy="104" rx="11" ry="6"/><ellipse cx="205" cy="104" rx="11" ry="6"/></g>
+<path stroke="none" fill="#fffefa" d="M78 136h164v18H78z"/>
+<g fill="#fffaf1"><path d="M108 144c-9-17 3-27 16-25 19 0 23 29 8 29h-14q-7 0-10-4ZM212 144c9-17-3-27-16-25-19 0-23 29-8 29h14q7 0 10-4Z"/></g>
+<path fill="none" d="M117 148v-7m11 7v-7m64 7v-7m11 7v-7" stroke-width="2.5"/>
+</g></svg>
+<article>
+<h1 id="title">小爪要连哪个 Wi-Fi？</h1>
+<p id="intro">请选择一个 2.4 GHz 的网络</p>
+<form id="setup" autocomplete="off" novalidate>
+<section id="wifi">
+<div class="row"><strong>附近的 Wi-Fi</strong><button type="button" class="plain" id="scan"><svg class="ico" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>刷新</button></div>
+<p id="load" role="status">正在找附近的 Wi-Fi…</p>
+<div id="nets"></div>
+<button type="button" class="plain" id="manual">＋ 手动输入网络名称</button>
+<div id="hiddenNet" hidden><label for="ssid">网络名称</label><div class="field"><input id="ssid" placeholder="输入 Wi-Fi 名称" maxlength="32" autocapitalize="off" spellcheck="false"></div></div>
+<div id="passBlock" hidden><label for="pass">Wi-Fi 密码</label><div class="field"><input id="pass" type="password" maxlength="64" placeholder="输入密码，开放网络可留空" autocomplete="off"><button type="button" data-eye="pass" aria-label="显示密码"><svg class="ico"><use href="#eye"/></svg></button></div></div>
+</section>
+<section id="server" hidden>
+<div class="tabs"><button type="button" id="lan" aria-pressed="true">家庭内网</button><button type="button" id="cloud" aria-pressed="false">云服务器</button></div>
+<label for="host">服务器 IP 或域名</label>
+<div class="field"><select id="scheme" aria-label="连接协议"><option value="ws">ws://</option><option value="wss">wss://</option></select><input id="host" placeholder="电脑的局域网地址:18792" inputmode="url" autocapitalize="off" spellcheck="false"></div>
+<small class="hint" id="addressHelp"></small>
+<label for="token">设备令牌</label>
+<div class="field"><input id="token" type="password" placeholder="粘贴服务器上的设备令牌" maxlength="128" autocomplete="off"><button type="button" data-eye="token" aria-label="显示令牌"><svg class="ico"><use href="#eye"/></svg></button></div>
+<small class="hint" id="keyHelp">使用 小爪控制台生成的设备令牌，至少 32 位。</small>
+</section>
+<p id="status" role="alert"></p>
+<button class="cta" id="go"><span id="action">下一步</span><svg class="ico"><use href="#arrow"/></svg></button>
+<button id="back" type="button" class="plain" style="margin:12px auto 0" hidden>返回选择 Wi-Fi</button>
+</form>
+</article>
+<footer>请在可信环境中配网 · 仅支持 2.4 GHz Wi-Fi</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let previous='', cloud=false, manual=false, busy=false, scanning=false, selected=null;
+let paired=false;
+const size = text => new TextEncoder().encode(text).length;
+const message = text => $('status').textContent = text;
+function invalid(text,field){
+  message(text);
+  if(field) $(field).focus();
+}
+function choose(ap,button){
+  if(selected) selected.setAttribute('aria-pressed','false');
+  selected=button;
+  if(button) button.setAttribute('aria-pressed','true');
+  manual=!ap;
+  $('hiddenNet').hidden=!manual;
+  $('manual').hidden=manual;
+  $('passBlock').hidden=ap && !ap.secure;
+  $('ssid').value=ap?ap.ssid:'';
+  $('pass').value='';
+  $('go').disabled=false;
+  message('');
+  if(manual) $('ssid').focus();
+}
+$('manual').onclick=()=>choose(null,null);
+async function scan(){
+  if(scanning) return;
+  scanning=true;
+  $('scan').disabled=true;
+  $('load').hidden=false;
+  $('load').textContent='正在找附近的 Wi-Fi…';
+  $('nets').textContent='';
+  if(!manual){
+    $('passBlock').hidden=true;
+    $('ssid').value='';
+    $('go').disabled=true;
+  }
+  try {
+    const result=await fetch('/api/scan',{cache:'no-store'}).then(r=>r.json());
+    if(result.url && !previous && !paired){
+      previous=result.url;
+      useCloud(previous.startsWith('wss:'));
+      $('host').value=previous.replace(/^wss?:\/\//,'').replace(/\/voice\/ws$/,'');
+      $('keyHelp').textContent='使用原服务器时，留空即可保留设备令牌。';
+    }
+    const list=result.networks;
+    $('load').textContent='没找到网络，试试手动输入吧。';
+    $('load').hidden=list.length>0;
+    for(const ap of list){
+      const b=document.createElement('button');
+      b.type='button';b.className='net';b.setAttribute('aria-pressed','false');
+      b.innerHTML='<svg class="ico wifi" viewBox="0 0 24 24"><path d="M2 8Q12 0 22 8"/><path d="M5 12Q12 6 19 12"/><path d="M8 16Q12 12 16 16"/><circle cx="12" cy="19" r="1"/></svg><span></span><svg class="ico lock"><use href="#padlock"/></svg><i class="radio"></i>';
+      b.querySelector('span').textContent=ap.ssid;
+      if(!ap.secure) b.querySelector('.lock').remove();
+      const bars=b.querySelectorAll('path');
+      if(ap.rssi< -60) bars[0].style.opacity=.25;
+      if(ap.rssi< -73) bars[1].style.opacity=.25;
+      b.onclick=()=>choose(ap,b);
+      $('nets').appendChild(b);
+    }
+  }catch(e){$('load').textContent='扫描失败，请保持连接小爪热点，或手动输入。'}
+  $('scan').disabled=scanning=false;
+}
+$('scan').onclick=scan;
+function useCloud(value){
+  cloud=value;
+  $('lan').setAttribute('aria-pressed',String(!cloud));
+  $('cloud').setAttribute('aria-pressed',String(cloud));
+  $('scheme').value=cloud?'wss':'ws';
+  $('host').placeholder=cloud?'voice.example.com':'电脑的局域网地址:18792';
+  showHelp();
+}
+function showHelp(){
+  $('addressHelp').textContent=$('scheme').value==='wss'
+    ?'使用受信任且与地址匹配的证书，默认端口 443。'
+    :cloud?'公网请改用 wss。ws 会明文传输语音和令牌。':'和小爪在同一内网的服务器，默认端口 18792。';
+}
+$('lan').onclick=()=>useCloud(false);
+$('cloud').onclick=()=>useCloud(true);
+$('scheme').onchange=showHelp;
+function readURL(){
+  let value=$('host').value.trim();
+  const scheme=value.match(/^(wss?):\/\//i);
+  if(scheme){
+    $('scheme').value=scheme[1].toLowerCase();
+    value=value.slice(scheme[0].length);
+  }
+  const proto=$('scheme').value;
+  value=value.replace(/\/(voice\/ws\/?)?$/,'');
+  if(!/^[a-z0-9.-]+(:[0-9]{1,5})?$/i.test(value)) return '';
+  const port=value.split(':')[1];
+  if(port && (+port===0 || +port>65535)) return '';
+  if(!port && proto==='ws' && !scheme) value+=':18792';
+  const url=proto+'://'+value+'/voice/ws';
+  return url.length<=191?url:'';
+}
+function page(second){
+  message('');
+  $('wifi').hidden=second;
+  $('server').hidden=$('back').hidden=!second;
+  $('title').textContent=second?'小爪去哪里找你？':'小爪要连哪个 Wi-Fi？';
+  $('intro').textContent=second?(paired?'已从电脑填好，请核对地址后连接。':'照着电脑管理页填写地址和设备令牌'):'请选择一个 2.4 GHz 的网络';
+  $('step').textContent=second?'配网 2 / 2':'配网 1 / 2';
+  $('action').textContent=second?'连接小爪':'下一步';
+  showHelp();
+  window.scrollTo(0,0);
+}
+$('back').onclick=()=>page(false);
+for(const b of document.querySelectorAll('[data-eye]')){
+  b.onclick=()=>{
+    const field=$(b.dataset.eye), show=field.type==='password';
+    field.type=show?'text':'password';
+    b.style.color=show?'var(--green)':'';
+    b.setAttribute('aria-label',(show?'隐藏':'显示')+(field.id==='pass'?'密码':'令牌'));
+  };
+}
+$('setup').onsubmit=async e=>{
+  e.preventDefault();
+  if(busy) return;
+  const ssid=$('ssid').value,password=$('pass').value;
+  if(!$('wifi').hidden){
+    if(!ssid || size(ssid)>32) return invalid('请先选择 Wi-Fi，名称最长 32 字节。',manual?'ssid':null);
+    if((selected && !$('passBlock').hidden && !password) ||
+       (password && (size(password)<8 || size(password)>64 || (size(password)===64 && !/^[a-f0-9]+$/i.test(password)))))
+      return invalid('请输入 8 到 63 字节的 Wi-Fi 密码。','pass');
+    return page(true);
+  }
+  const url=readURL(),token=$('token').value.trim();
+  if(!url) return invalid('请检查 IP、域名和端口。','host');
+  if(!(previous===url && !token) && !/^[!-~]{32,128}$/.test(token))
+    return invalid('请输入 32 到 128 位设备令牌，不含空格。','token');
+  if($('scheme').value==='ws' && cloud && !confirm('ws 会明文传输语音和令牌。确认仅在可信网络内使用吗？')) return;
+  message('');
+  busy=true;
+  for(const el of $('setup').elements) el.disabled=true;
+  $('action').textContent='正在连接 Wi-Fi，请稍候…';
+  try{
+    const res=await fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json','X-Pico-Setup':'1'},
+      body:JSON.stringify({ssid,password,url,token})});
+    const data=await res.json();
+    if(!data.ok){
+      if((data.error||'').includes('无法连接 Wi-Fi')) page(false);
+      message(data.error||'连接失败，请重试。');
+      return;
+    }
+    $('setup').hidden=true;
+    $('pass').value=$('token').value='';
+    $('title').textContent='Wi-Fi 连好啦！';
+    $('intro').textContent='小爪正在连接语音服务器。热点即将关闭，你可以切回自己的网络了。';
+    $('step').textContent='配网完成';
+  }catch(e){
+    message('手机和热点断开了。如果热点还在，请重新连接后再试。');
+  }finally{
+    busy=false;
+    for(const el of $('setup').elements) el.disabled=false;
+    $('action').textContent=$('wifi').hidden?'连接小爪':'下一步';
+  }
+};
+// The QR payload stays in the browser fragment, never in an HTTP request.
+function pairing(){
+  if(!location.hash || busy) return;
+  const data=new URLSearchParams(location.hash.slice(1));
+  const address=data.get('url')||'', key=data.get('token')||'';
+  history.replaceState(null,'',location.pathname);
+  if(!/^wss?:\/\/[a-z0-9.-]+(:[0-9]{1,5})?\/voice\/ws$/i.test(address) ||
+     !/^[!-~]{32,128}$/.test(key)) return message('二维码不完整，请重新扫码或手动填写。');
+  useCloud(address.startsWith('wss:'));
+  $('host').value=address.replace(/^wss?:\/\//,'').replace(/\/voice\/ws$/,'');
+  $('token').value=key;
+  paired=true;
+  $('intro').textContent='服务器已填好，只需选择家里的 2.4 GHz 网络。';
+}
+pairing();
+window.addEventListener('hashchange',pairing);
+scan();
+</script>
+</body>
+</html>

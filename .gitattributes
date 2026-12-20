@@ -1,0 +1,6 @@
+* -text
+*.png binary
+*.wav binary
+*.zip binary
+*.bin binary
+*.exe binary

@@ -1,0 +1,42 @@
+menu "LittlePaw Full A2.5"
+
+config PICO_VOLUME
+    int "Playback volume"
+    range 0 100
+    default 70
+
+config PICO_MIC_DB
+    int "ES7210 microphone gain (dB, steps of 3)"
+    range 0 30
+    default 24
+
+config PICO_REF_DB
+    int "ES7210 MIC3 reference gain (dB, steps of 3)"
+    range 0 30
+    default 30
+
+config PICO_VAD_DB
+    int "Minimum VADNet speech level (dBFS)"
+    range -70 -30
+    default -55
+
+config PICO_BARGE_DB
+    int "Minimum speech level during playback (dBFS)"
+    range -65 -25
+    default -45
+
+config PICO_BARGE_MS
+    int "Extra voiced duration during playback (ms)"
+    range 32 256
+    default 96
+
+config PICO_END_MS
+    int "Silence before ending speech (ms)"
+    range 256 1600
+    default 512
+
+config PICO_METER
+    bool "Log per-second mic, reference and cleaned levels (no PCM)"
+    default n
+
+endmenu
